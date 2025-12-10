@@ -139,7 +139,7 @@ function EditItem() {
             <option value="furniture">Furniture</option>
             <option value="electronics">Electronics</option>
             <option value="appliances">Appliances</option>
-            <option value="other">Other</option>
+            <option value="clothes">clothes</option>
           </select>
         </div>
 
