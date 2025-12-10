@@ -10,25 +10,39 @@ dotenv.config();
 const app = express();
 app.use(cors());
 app.use(express.json());
-
-const constr = "mongodb+srv://admin:csse4103@postitcluster.zn0eeva.mongodb.net/Project";
+           
+const constr = `mongodb+srv://${process.env.DB_USERNAME}:${process.env.DB_PASSWORD}@postitcluster.zn0eeva.mongodb.net/${process.env.BD_NAME}?appName=PostITCluster`;
 mongoose.connect(constr)
   .then(() => console.log("MongoDB connected"))
   .catch(err => console.log(err));
 
 // ================== Register ==================
-app.post("/registerUser", async (req, res) => {
+// ================== Register ==================
+app.post("/register", async (req, res) => {
   try {
     const { name, email, password } = req.body;
+
     const hashPwd = await bcrypt.hash(password, 10);
-    const user = new UserModel({ name, email, password: hashPwd });
+
+    const user = new UserModel({
+      name,
+      email,
+      password: hashPwd
+    });
+
     await user.save();
-    res.status(201).send({ user, msg: "Registered successfully" });
+
+    res.status(201).send({
+      user,
+      msg: "Registered successfully"
+    });
+
   } catch (error) {
     console.log(error);
     res.status(500).send({ msg: "Registration failed" });
   }
 });
+
 
 // ================== Login ==================
 app.post("/login", async (req, res) => {
