@@ -17,7 +17,6 @@ mongoose.connect(constr)
   .catch(err => console.log(err));
 
 // ================== Register ==================
-// ================== Register ==================
 app.post("/register", async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -145,4 +144,4 @@ app.delete("/items/:id", async (req, res) => {
 });
 
 
-app.listen(5000, () => console.log("Server running on port 5000"));
+app.listen(process.env.PORT, () => console.log("Server running on port 5000"));
