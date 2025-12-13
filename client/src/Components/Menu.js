@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-
+import { useSelector } from "react-redux";
 
 const Menu = () => {
   const [items, setItems] = useState([]);
   const [category, setCategory] = useState("All"); 
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
-  
+  const { user } = useSelector(state => state.users);
+
   useEffect(() => {
     const fetchItems = async () => {
       try {
@@ -23,10 +24,12 @@ const Menu = () => {
     fetchItems();
   }, []);
 
-  
+  // فلترة العناصر حسب الفئة أو حسب المستخدم
   const filteredItems = category === "All"
     ? items
-    : items.filter(item => item.type === category);
+    : category === "my Item"
+      ? items.filter(item => user && item.userId === user._id)
+      : items.filter(item => item.type === category);
 
   return (
     <div className="menu-page container py-5 text-center" style={{ marginTop: "80px" }}>
@@ -35,7 +38,7 @@ const Menu = () => {
 
       {/* Category Buttons */}
       <div className="d-flex justify-content-center gap-3 mb-5 flex-wrap">
-        {["All", "furniture", "utensils", "e-appliances", "clothes"].map(cat => (
+        {["All", "furniture", "utensils", "e-appliances", "clothes", "my Item"].map(cat => (
           <button
             key={cat}
             className={category === cat ? "btn btn-danger rounded-pill px-4" : "btn btn-outline-secondary rounded-pill px-4"}
