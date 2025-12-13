@@ -1,3 +1,4 @@
+import logo from './logo.png'
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -39,12 +40,7 @@ const Profile = () => {
     <div className="container d-flex justify-content-center mt-5">
       <div className="card p-4 shadow" style={{ width: "400px" }}>
         <div className="text-center">
-          <img
-            src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
-            alt="profile"
-            width="120"
-            className="rounded-circle mb-3"
-          />
+          <img src={logo} alt="Logoimage" width='120' />
         </div>
 
         <h3 className="text-center mb-2">{user?.name || "User"}</h3>

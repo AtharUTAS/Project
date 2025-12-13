@@ -43,14 +43,14 @@ const Register = () => {
         <div className="row mb-3">
           <div className="col">
             <label>Name</label>
-            <input type="text" className="form-control" placeholder="Enter your name"  {...register("name", {
+            <input aria-label ="username" type="text" className="form-control" placeholder="Enter your name"  {...register("name", {
                     onChange: (e) => setName(e.target.value),
                   })} />
                   <p className="error">{errors.name?.message}</p>
           </div>
           <div className="col">
             <label>Email</label>
-            <input type="email" className="form-control" placeholder="Enter email address" {...register("email", {
+            <input aria-label ="useremail" type="email" className="form-control" placeholder="Enter email address" {...register("email", {
                     onChange: (e) => setEmail(e.target.value),
                   })} />
                   <p className="error">{errors.email?.message}</p>
@@ -59,7 +59,7 @@ const Register = () => {
 
         <div className="mb-3">
           <label>Password</label>
-          <input type="password" className="form-control" placeholder="Write a password" {...register("password", {
+          <input aria-label ="password" type="password" className="form-control" placeholder="Write a password" {...register("password", {
                     onChange: (e) => setPassword(e.target.value),
                   })} />
                   <p className="error">{errors.password?.message}</p>
@@ -67,7 +67,7 @@ const Register = () => {
 
         <div className="mb-4">
           <label>Confirm Password</label>
-          <input type="password" className="form-control" placeholder="Confirm password"{...register("confirmPassword", {
+          <input aria-label ="register" type="password" className="form-control" placeholder="Confirm password"{...register("confirmPassword", {
                     onChange: (e) => setConfirmPassword(e.target.value),
                   })} />
                   <p className="error">{errors.confirmPassword?.message}</p>

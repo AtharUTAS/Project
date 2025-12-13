@@ -34,7 +34,7 @@ const Login = () => {
       >
         <div className="form-group mb-3">
           <label>Email</label>
-          <input
+          <input aria-label ="useremail"
             type="email"
             className="form-control"
             placeholder="Enter email address"
@@ -45,7 +45,7 @@ const Login = () => {
 
         <div className="form-group mb-4">
           <label>Password</label>
-          <input
+          <input aria-label ="password"
             type="password"
             className="form-control"
             placeholder="Write a password"
@@ -58,7 +58,7 @@ const Login = () => {
           <p className="text-danger mb-3">{msg}</p>
         )}
 
-        <button
+        <button data-testid='e1'
           type="submit"
           className="btn w-100"
           style={{ background: "#A72828", color: "white" }}
